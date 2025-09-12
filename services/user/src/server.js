@@ -23,8 +23,17 @@ const startServer = async () => {
 
         const app = express();
 
+        // --- FIXED CORS ---
+        app.use(
+            cors({
+                origin: "http://localhost:3000", // frontend URL
+                methods: ["GET", "POST", "PUT", "DELETE"],
+                credentials: true, // allow cookies and auth headers
+            })
+        );
+        // --- END CORS FIX ---
+
         // Middlewares
-        app.use(cors());
         app.use(express.json());
         app.use(express.urlencoded({ extended: true }));
 
